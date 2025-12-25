@@ -1,0 +1,35 @@
+USE wagon_movement_db;
+
+CREATE TABLE station (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    has_scales BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE route (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    start_station_id INT NOT NULL,
+    end_station_id INT NOT NULL,
+    station_list TEXT,
+    is_occupied BOOLEAN DEFAULT FALSE,
+    distance INT NOT NULL,
+    FOREIGN KEY (start_station_id) REFERENCES station(id),
+    FOREIGN KEY (end_station_id) REFERENCES station(id)
+);
+
+CREATE TABLE wagon (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    wagon_number VARCHAR(50) NOT NULL UNIQUE COMMENT 'Номер вагона',
+    wagon_type VARCHAR(100) NOT NULL COMMENT 'Тип вагона'
+);
+
+CREATE TABLE selected_routes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    wagon_id INT NOT NULL,
+    route_id INT NOT NULL,
+    selected_date DATE NOT NULL,
+    selected_time TIME NOT NULL,
+    FOREIGN KEY (wagon_id) REFERENCES wagon(id) ON DELETE CASCADE,
+    FOREIGN KEY (route_id) REFERENCES route(id)
+);
